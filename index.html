@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanay Singh — Marketing Executive & Brand Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Caveat:wght@400;600;700&family=Work+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0c0c0c;
+  --white:#f3f2ee;
+  --grey:#7a7a7a;
+  --line:#d8d7d2;
+  --CG:'Cormorant Garamond',Georgia,serif;
+  --CV:'Caveat',cursive;
+  --WS:'Work Sans',Helvetica,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--WS);overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}
+button{border:none;background:none;cursor:none}
+
+/* ── CUSTOM CURSOR (Wolff Olins style) ──────────────────────────── */
+#cur{
+  position:fixed;z-index:9999;pointer-events:none;
+  top:0;left:0;
+  width:72px;height:72px;
+  transform:translate(-50%,-50%);
+  transition:opacity .3s ease;
+  opacity:0;
+}
+#cur-dot{
+  position:fixed;z-index:9998;pointer-events:none;
+  width:7px;height:7px;background:var(--black);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:transform .15s ease,width .25s,height .25s,background .25s;
+  top:0;left:0;
+}
+#cur svg{
+  width:72px;height:72px;
+  animation:spin 6s linear infinite;
+  transform-origin:center;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cur-inner{
+  position:absolute;
+  inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--WS);font-size:.58rem;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--black);
+}
+body.on-dark #cur-dot{background:var(--white)}
+body.on-dark #cur svg text{fill:var(--white)}
+body.on-dark #cur-inner{color:var(--white)}
+/* hide dot when ring visible */
+body.cursor-active #cur{opacity:1}
+
+/* ── NAV ────────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 3rem;
+  mix-blend-mode:difference;
+}
+.nav-logo{
+  font-family:var(--CG);font-size:.9rem;font-weight:600;
+  color:var(--white);letter-spacing:.1em;text-transform:uppercase;
+}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-family:var(--WS);font-size:.7rem;font-weight:400;
+  text-transform:lowercase;letter-spacing:.06em;color:var(--white);
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-1px;left:0;
+  width:0;height:1px;background:var(--white);
+  transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%}
+
+/* ── HERO ───────────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  background:var(--black);color:var(--white);
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 3rem 4.5rem;
+  position:relative;overflow:hidden;
+}
+/* Top rule */
+.hero-rule{
+  position:absolute;top:0;left:0;right:0;height:1px;
+  background:rgba(255,255,255,.15);
+}
+/* Name block — overflow VISIBLE so nothing clips */
+.hero-name{
+  display:block;
+  padding-top:8rem; /* push below nav */
+  overflow:visible; /* never clip */
+  line-height:1;
+  margin-bottom:2.5rem;
+}
+.h-first{
+  display:block;
+  font-family:var(--CG);
+  font-size:clamp(5.5rem,11.5vw,14rem);
+  font-weight:300;
+  letter-spacing:-.025em;
+  line-height:.92;
+  overflow:visible;
+  opacity:0;
+  transform:translateY(60px);
+  animation:up .9s cubic-bezier(.16,1,.3,1) forwards .4s;
+}
+.h-second{
+  display:block;
+  font-family:var(--CV);
+  font-size:clamp(6rem,12.5vw,15.5rem);
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1;
+  /* generous padding-bottom: half an em catches all descenders */
+  padding-bottom:.35em;
+  overflow:visible;
+  opacity:0;
+  transform:translateY(60px);
+  animation:up .9s cubic-bezier(.16,1,.3,1) forwards .56s;
+}
+@keyframes up{to{opacity:1;transform:translateY(0)}}
+
+/* Meta row */
+.hero-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:2rem;
+  opacity:0;
+  animation:fi .8s ease forwards 1s;
+}
+@keyframes fi{to{opacity:1}}
+.hero-meta-left{}
+.hero-designation{
+  font-family:var(--WS);
+  font-size:clamp(.85rem,1.5vw,1.1rem);
+  font-weight:300;
+  text-transform:lowercase;
+  letter-spacing:.04em;
+  opacity:.75;
+  margin-bottom:.6rem;
+}
+.hero-stats{
+  font-family:var(--WS);
+  font-size:.78rem;
+  font-weight:300;
+  opacity:.38;
+  letter-spacing:.03em;
+  line-height:1.7;
+}
+.hero-scroll{
+  display:flex;align-items:center;gap:.8rem;
+  font-family:var(--WS);font-size:.65rem;
+  text-transform:lowercase;letter-spacing:.12em;
+  color:rgba(255,255,255,.35);
+  flex-shrink:0;
+}
+.hdash{width:36px;height:1px;background:currentColor;display:block;animation:pd 2s ease-in-out infinite}
+@keyframes pd{0%,100%{width:36px;opacity:.35}50%{width:54px;opacity:.8}}
+
+/* ── MARQUEE ─────────────────────────────────────────────────────── */
+.mq{background:var(--black);border-top:1px solid #1f1f1f;padding:.8rem 0;overflow:hidden}
+.mq-i{display:flex;width:max-content;animation:mqs 28s linear infinite}
+.mq-i span{font-family:var(--WS);font-size:.62rem;font-weight:300;text-transform:uppercase;letter-spacing:.22em;color:rgba(255,255,255,.22);padding:0 2.5rem;white-space:nowrap}
+.mq-i .sep{padding:0;opacity:.08}
+@keyframes mqs{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SHARED LAYOUT ──────────────────────────────────────────────── */
+.container{padding:0 3rem}
+.slabel{
+  font-family:var(--WS);font-size:.62rem;font-weight:400;
+  text-transform:lowercase;letter-spacing:.14em;opacity:.35;
+  display:block;margin-bottom:.6rem;
+}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.22s}.d4{transition-delay:.3s}
+
+/* ── WORK SECTION (Wolff Olins style) ──────────────────────────── */
+#work{padding:7rem 0}
+.work-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:4.5rem;padding:0 3rem;
+}
+.work-h{
+  font-size:clamp(3rem,7vw,8rem);
+  line-height:.9;letter-spacing:-.03em;
+}
+.work-h span:first-child{font-family:var(--CG);font-weight:300;display:block}
+.work-h span.sc{font-family:var(--CV);font-weight:700;display:block}
+.work-num-big{
+  font-family:var(--CG);font-size:5rem;font-weight:300;
+  opacity:.08;line-height:1;
+}
+/* Filter */
+.filter-wrap{padding:0 3rem 2.5rem;border-bottom:1px solid var(--line);display:flex;gap:.6rem;flex-wrap:wrap}
+.pill{
+  font-family:var(--WS);font-size:.65rem;font-weight:400;
+  text-transform:lowercase;letter-spacing:.08em;
+  padding:.48rem 1.2rem;
+  border:1px solid #ccc;
+  color:var(--grey);
+  transition:all .22s ease;
+}
+.pill:hover,.pill.on{background:var(--black);border-color:var(--black);color:var(--white)}
+
+/* ── PROJECT ROWS (WO large-text list) ─────────────────────────── */
+.proj-list{border-top:1px solid var(--line)}
+.prow{
+  display:flex;
+  align-items:center;
+  padding:0 3rem;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+  transition:background .18s ease;
+  min-height:88px;
+}
+.prow::before{
+  /* sliding fill on hover */
+  content:'';
+  position:absolute;inset:0;
+  background:var(--black);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s cubic-bezier(.76,0,.24,1);
+  z-index:0;
+}
+.prow:hover::before{transform:scaleX(1)}
+.prow:hover .rn,.prow:hover .rt,.prow:hover .rsub,.prow:hover .tagw,.prow:hover .rma,.prow:hover .rarr{color:var(--white)!important}
+.prow:hover .tag{border-color:rgba(255,255,255,.2)!important}
+.prow>*{position:relative;z-index:1}
+.rn{
+  font-family:var(--WS);font-size:.6rem;font-weight:400;
+  color:var(--grey);letter-spacing:.12em;
+  width:3.5rem;flex-shrink:0;transition:color .2s;
+  padding:1.6rem 0;
+}
+.rmain{flex:1;padding:1.6rem 2rem 1.6rem 0}
+.rt{
+  font-family:var(--CG);font-size:clamp(1.1rem,2.2vw,1.9rem);
+  font-weight:400;letter-spacing:-.015em;line-height:1.1;
+  transition:color .2s;
+}
+.rsub{
+  font-family:var(--WS);font-size:.7rem;font-weight:300;
+  color:var(--grey);margin-top:.2rem;transition:color .2s;
+}
+.tagw{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem}
+.tag{
+  font-family:var(--WS);font-size:.55rem;text-transform:lowercase;
+  letter-spacing:.06em;padding:.18rem .6rem;
+  border:1px solid var(--line);color:var(--grey);transition:all .2s;
+}
+.rma{
+  font-family:var(--WS);font-size:.65rem;font-weight:300;
+  color:var(--grey);text-align:right;white-space:nowrap;
+  transition:color .2s;padding:1.6rem 0;margin-right:1.5rem;
+}
+.rarr{font-size:1rem;flex-shrink:0;transition:transform .3s ease,color .2s;padding:1.6rem 0}
+.prow:hover .rarr{transform:translateX(6px)}
+
+/* ── HOVER PREVIEW (follows cursor, WO style) ──────────────────── */
+#preview{
+  position:fixed;z-index:300;
+  width:220px;height:150px;
+  pointer-events:none;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.9);
+  transition:opacity .25s ease,transform .25s ease;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);
+}
+#preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#preview-inner{
+  width:100%;height:100%;
+  background:var(--black);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── CASE STUDY MODAL (centered overlay) ──────────────────────── */
+.modal-ovl{
+  position:fixed;inset:0;background:rgba(12,12,12,.7);
+  z-index:400;opacity:0;pointer-events:none;
+  transition:opacity .4s ease;
+  backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+}
+.modal-ovl.on{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--white);
+  width:100%;max-width:860px;
+  max-height:90vh;
+  display:flex;flex-direction:column;
+  transform:translateY(40px) scale(.97);
+  transition:transform .45s cubic-bezier(.16,1,.3,1);
+  overflow:hidden;
+}
+.modal-ovl.on .modal-box{transform:translateY(0) scale(1)}
+.mh{
+  background:var(--black);color:var(--white);
+  padding:2.5rem 3rem 2rem;flex-shrink:0;position:relative;
+}
+.mh-close{
+  position:absolute;top:1.4rem;right:2rem;
+  color:rgba(255,255,255,.35);font-family:var(--WS);
+  font-size:.62rem;letter-spacing:.1em;
+  transition:color .2s;padding:.3rem;
+}
+.mh-close:hover{color:var(--white)}
+.mh-cat{
+  font-family:var(--WS);font-size:.55rem;text-transform:uppercase;
+  letter-spacing:.22em;opacity:.3;margin-bottom:.75rem;
+}
+.mh-title{
+  font-family:var(--CG);font-size:clamp(1.5rem,3.5vw,2.6rem);
+  font-weight:300;line-height:1.05;margin-bottom:.35rem;letter-spacing:-.01em;
+}
+.mh-sub{font-family:var(--WS);font-size:.74rem;font-weight:300;opacity:.4;letter-spacing:.02em}
+.mh-meta{font-family:var(--WS);font-size:.6rem;opacity:.25;margin-top:.3rem;letter-spacing:.06em}
+.mtabs{
+  display:flex;border-bottom:1px solid var(--line);
+  flex-shrink:0;background:var(--white);
+}
+.mtab{
+  flex:1;font-family:var(--WS);font-size:.6rem;font-weight:400;
+  text-transform:lowercase;letter-spacing:.1em;
+  padding:.9rem;border:none;border-right:1px solid var(--line);
+  background:transparent;transition:all .18s;color:var(--grey);
+}
+.mtab:last-child{border-right:none}
+.mtab:hover{background:var(--line)}
+.mtab.on{background:var(--black);color:var(--white)}
+.mbody{
+  flex:1;overflow-y:auto;padding:2.5rem 3rem;
+  scrollbar-width:thin;scrollbar-color:var(--black) var(--line);
+}
+.mbody::-webkit-scrollbar{width:3px}
+.mbody::-webkit-scrollbar-thumb{background:var(--black)}
+.mslab{
+  font-family:var(--WS);font-size:.57rem;text-transform:uppercase;
+  letter-spacing:.2em;opacity:.28;margin-bottom:1.3rem;
+  padding-bottom:.65rem;border-bottom:1px solid var(--line);display:block;
+}
+.mtxt{
+  font-family:var(--WS);font-size:1rem;line-height:1.82;
+  font-weight:300;color:var(--black);
+}
+.mtxt+.mtxt{margin-top:1.1rem}
+.mmet{
+  font-family:var(--CV);font-size:2.2rem;font-weight:700;
+  line-height:1.25;padding:1.8rem 2.2rem;
+  background:var(--black);color:var(--white);margin-bottom:2rem;
+}
+.msow{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.msow-l{
+  font-family:var(--CV);font-size:1.4rem;font-weight:600;
+  opacity:.4;margin-bottom:.55rem;display:block;
+}
+/* media */
+.mm-stat{background:var(--black);color:var(--white);padding:1.5rem 2rem;margin-bottom:1.3rem}
+.mm-n{display:block;font-family:var(--CV);font-size:2rem;font-weight:700;line-height:1}
+.mm-vis{margin-bottom:1.3rem;overflow:hidden;border:1px solid var(--line)}
+.mm-dl{font-family:var(--WS);font-size:.57rem;text-transform:uppercase;letter-spacing:.18em;opacity:.28;margin:.1.2rem 0 .65rem;display:block}
+.mm-dls{list-style:none;display:flex;flex-direction:column;gap:.3rem;margin-top:1.2rem}
+.mm-dls li{
+  font-family:var(--WS);font-size:.82rem;font-weight:300;
+  padding:.42rem .7rem;border:1px solid var(--line);
+  display:flex;align-items:center;gap:.5rem;
+}
+.mm-dls li::before{content:'';width:5px;height:5px;background:var(--black);flex-shrink:0}
+/* nav */
+.mfoot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 3rem;border-top:1px solid var(--line);flex-shrink:0;
+}
+.mnav{
+  font-family:var(--WS);font-size:.64rem;text-transform:lowercase;
+  letter-spacing:.08em;display:flex;align-items:center;gap:.45rem;
+  color:var(--grey);transition:color .2s;
+}
+.mnav:hover{color:var(--black)}
+.mnav:disabled{opacity:.2}
+.mctr{font-family:var(--WS);font-size:.6rem;color:var(--grey);letter-spacing:.1em}
+
+/* ── ABOUT ──────────────────────────────────────────────────────── */
+#about{
+  background:var(--black);color:var(--white);
+  padding:8rem 3rem;
+}
+.ag{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:start}
+.ah{
+  font-size:clamp(3.5rem,8vw,9rem);
+  line-height:.9;letter-spacing:-.025em;
+}
+.ah span:first-child{display:block;font-family:var(--CG);font-weight:300}
+.ah .sc{display:block;font-family:var(--CV);font-weight:700}
+.aby{font-family:var(--WS);font-size:.63rem;text-transform:lowercase;letter-spacing:.12em;opacity:.28;margin-top:1.3rem;display:block}
+.astats{
+  margin-top:4rem;padding-top:2.5rem;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.sn{display:block;font-family:var(--CV);font-size:2.8rem;font-weight:700;line-height:1}
+.sl{display:block;font-family:var(--WS);font-size:.53rem;text-transform:lowercase;letter-spacing:.12em;opacity:.28;margin-top:.2rem}
+.ap{font-family:var(--WS);font-size:1.06rem;line-height:1.82;font-weight:300;opacity:.8;margin-bottom:1.6rem}
+.ap:last-child{margin-bottom:0}
+
+/* ── BRANDS ─────────────────────────────────────────────────────── */
+#brands{padding:7rem 3rem;border-top:1px solid var(--line)}
+.bh{font-size:clamp(2.5rem,5.5vw,6.5rem);line-height:.9;letter-spacing:-.025em;margin-bottom:3.5rem}
+.bh span:first-child{display:block;font-family:var(--CG);font-weight:300}
+.bh .sc{display:block;font-family:var(--CV);font-weight:700}
+.bgrid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+}
+.bc{
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:1.8rem 1.8rem 1.4rem;
+  transition:background .2s ease;position:relative;
+  min-height:118px;display:flex;flex-direction:column;
+  justify-content:space-between;overflow:hidden;
+  cursor:none;
+}
+.bc:hover{background:var(--black)}
+.bc:hover .bcl{filter:invert(1)}
+.bc:hover .bca,.bc:hover .bcy{color:rgba(255,255,255,.3)}
+.bc:hover .bc-arr{opacity:1;transform:translateX(0)}
+.bcl{margin-bottom:.65rem;display:flex;align-items:center;transition:filter .2s}
+.bcl svg{width:auto;max-height:34px;max-width:110px}
+.bca{font-family:var(--WS);font-size:.53rem;text-transform:lowercase;letter-spacing:.08em;color:var(--grey);transition:color .2s}
+.bcy{font-family:var(--WS);font-size:.5rem;color:#bbb;letter-spacing:.1em;transition:color .2s}
+.bc-arr{position:absolute;bottom:1.3rem;right:1.3rem;font-size:.85rem;opacity:0;transform:translateX(-5px);transition:opacity .2s,transform .28s;color:var(--white)}
+
+/* ── CONTACT ─────────────────────────────────────────────────────── */
+#contact{background:var(--black);color:var(--white);padding:9rem 3rem}
+.ci{max-width:740px}
+.ch{font-size:clamp(3rem,7.5vw,9rem);line-height:.88;letter-spacing:-.03em;margin-bottom:2.5rem}
+.ch span:first-child{display:block;font-family:var(--CG);font-weight:300}
+.ch .sc{display:block;font-family:var(--CV);font-weight:700}
+.cbody{font-family:var(--WS);font-size:.95rem;font-weight:300;opacity:.42;max-width:440px;line-height:1.78;margin-bottom:3.5rem}
+.cls{display:flex;gap:1.2rem;flex-wrap:wrap}
+.cl{
+  font-family:var(--WS);font-size:.7rem;font-weight:400;
+  text-transform:lowercase;letter-spacing:.1em;
+  color:var(--white);padding:1rem 1.9rem;
+  border:1px solid rgba(255,255,255,.2);
+  position:relative;overflow:hidden;
+  transition:border-color .3s;
+}
+.cl::before{content:'';position:absolute;inset:0;background:var(--white);transform:translateY(101%);transition:transform .32s ease}
+.cl:hover::before{transform:translateY(0)}
+.cl:hover{border-color:var(--white)}
+.cl span{position:relative;z-index:1;transition:color .3s}
+.cl:hover span{color:var(--black)}
+
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+footer{
+  padding:1.6rem 3rem;border-top:1px solid rgba(255,255,255,.06);
+  background:var(--black);display:flex;justify-content:space-between;align-items:center;
+}
+footer p{font-family:var(--WS);font-size:.58rem;text-transform:lowercase;letter-spacing:.1em;opacity:.18;color:var(--white)}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media(max-width:960px){
+  nav,.container,#work,.work-header,.filter-wrap,#about,#brands,#contact,footer{padding-left:2rem;padding-right:2rem}
+  .ag{grid-template-columns:1fr;gap:3rem}
+  .bgrid{grid-template-columns:repeat(2,1fr)}
+  .prow{padding-left:2rem;padding-right:2rem}
+  .rma{display:none}
+  footer{flex-direction:column;gap:.4rem}
+  .work-header{padding-left:2rem;padding-right:2rem}
+}
+@media(max-width:560px){
+  .h-first{font-size:clamp(3.8rem,17vw,6rem)}
+  .h-second{font-size:clamp(4.2rem,18.5vw,6.5rem)}
+  .bgrid{grid-template-columns:repeat(2,1fr)}
+  .cls{flex-direction:column}
+  .modal-ovl{padding:.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur">
+  <svg viewBox="0 0 72 72">
+    <defs>
+      <path id="cp" d="M36,36 m-26,0 a26,26 0 1,1 52,0 a26,26 0 1,1 -52,0"/>
+    </defs>
+    <text font-family="'Work Sans',sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.8" fill="currentColor" text-transform="uppercase" opacity=".7">
+      <textPath href="#cp">VIEW WORK · VIEW WORK · </textPath>
+    </text>
+  </svg>
+  <div id="cur-inner">→</div>
+</div>
+<div id="cur-dot"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Tanay Singh</a>
+  <ul class="nav-links">
+    <li><a href="#work">work</a></li>
+    <li><a href="#about">about</a></li>
+    <li><a href="#brands">clients</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-rule"></div>
+  <div class="hero-name">
+    <span class="h-first">TANAY</span>
+    <span class="h-second">Singh</span>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-left">
+      <p class="hero-designation">marketing executive &amp; creative brand strategist</p>
+      <p class="hero-stats">12 projects &nbsp;·&nbsp; campaigns that moved millions &nbsp;·&nbsp; strategies that stabilised brands</p>
+    </div>
+    <a href="#work" class="hero-scroll"><span class="hdash"></span>scroll</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-i">
+    <span>Diageo</span><span class="sep"> · </span><span>Renault</span><span class="sep"> · </span><span>South African Tourism</span><span class="sep"> · </span><span>McDowell's</span><span class="sep"> · </span><span>Hershey's</span><span class="sep"> · </span><span>Sony Pictures</span><span class="sep"> · </span><span>DC</span><span class="sep"> · </span><span>Bajaj Allianz</span><span class="sep"> · </span><span>PATH Global Health</span><span class="sep"> · </span><span>Saatchi &amp; Saatchi</span><span class="sep"> · </span><span>Dentsu Creative</span><span class="sep"> · </span>
+    <span>Diageo</span><span class="sep"> · </span><span>Renault</span><span class="sep"> · </span><span>South African Tourism</span><span class="sep"> · </span><span>McDowell's</span><span class="sep"> · </span><span>Hershey's</span><span class="sep"> · </span><span>Sony Pictures</span><span class="sep"> · </span><span>DC</span><span class="sep"> · </span><span>Bajaj Allianz</span><span class="sep"> · </span><span>PATH Global Health</span><span class="sep"> · </span><span>Saatchi &amp; Saatchi</span><span class="sep"> · </span><span>Dentsu Creative</span><span class="sep"> · </span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header reveal">
+    <div>
+      <span class="slabel">selected work</span>
+      <h2 class="work-h">
+        <span>Selected</span>
+        <span class="sc">Work</span>
+      </h2>
+    </div>
+    <div class="work-num-big">12</div>
+  </div>
+  <div class="filter-wrap reveal d1" id="FR">
+    <button class="pill on" data-f="all">all</button>
+    <button class="pill" data-f="Campaign">campaign</button>
+    <button class="pill" data-f="Strategy">strategy</button>
+    <button class="pill" data-f="Operations">operations</button>
+    <button class="pill" data-f="Impact">impact</button>
+  </div>
+  <div class="proj-list reveal d2" id="PL"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ag">
+    <div class="reveal">
+      <div class="ah"><span>About</span><span class="sc">Me</span></div>
+      <span class="aby">the person behind the work ☺</span>
+      <div class="astats">
+        <div><span class="sn">12</span><span class="sl">case studies</span></div>
+        <div><span class="sn">5M+</span><span class="sl">impressions</span></div>
+        <div><span class="sn">4:1</span><span class="sl">roas</span></div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <p class="ap">I love crafting stories that are remembered, and arguably in that process (with utmost modesty) I end up creating strategies for brands which help them scale, I guess.</p>
+      <p class="ap">With the privilege to have humble experience across world-renowned agencies, I've found what I love and somewhat learned how brands find their voice, build affinity with consumers, and create campaigns that actually matter.</p>
+      <p class="ap">Speaking of tactics, I have had my fair share of participation from asset development to full-blown brand strategy. I believe in work that feels human, looks beautiful, and drives real results as a byproduct of it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <span class="slabel reveal">brands i've had the privilege to work with</span>
+  <h2 class="bh reveal d1"><span>The</span><span class="sc">Clients</span></h2>
+  <div class="bgrid reveal d2" id="BG"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ci">
+    <span class="slabel reveal">let's talk</span>
+    <h2 class="ch reveal d1"><span>Let's make</span><span class="sc">something</span></h2>
+    <p class="cbody reveal d2">Whether you need a campaign that moves millions, a strategy that stabilises your brand, or a creative partner who genuinely cares — reach out.</p>
+    <div class="cls reveal d3">
+      <a href="mailto:ts425@ic.ac.uk" class="cl"><span>ts425@ic.ac.uk</span></a>
+      <a href="https://www.linkedin.com/in/tanay-singh-ba1125108/" target="_blank" rel="noopener" class="cl"><span>linkedin</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>tanay singh © 2025 — handcrafted with intention</p>
+  <p>^this portfolio is in a perpetual state of progress</p>
+</footer>
+
+<!-- HOVER PREVIEW -->
+<div id="preview"><div id="preview-inner"></div></div>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-ovl" id="MOV" onclick="ovlClick(event)">
+  <div class="modal-box" id="MBX">
+    <div class="mh">
+      <button class="mh-close" onclick="cm()">[ close ]</button>
+      <div class="mh-cat" id="mCat"></div>
+      <h2 class="mh-title" id="mTitle"></h2>
+      <p class="mh-sub" id="mSub"></p>
+      <p class="mh-meta" id="mMeta"></p>
+    </div>
+    <div class="mtabs" id="mTabs">
+      <button class="mtab on" data-t="problem">problem</button>
+      <button class="mtab" data-t="insight">insight</button>
+      <button class="mtab" data-t="solution">solution</button>
+      <button class="mtab" data-t="metrics">metrics</button>
+      <button class="mtab" data-t="media">media</button>
+    </div>
+    <div class="mbody" id="mBody"></div>
+    <div class="mfoot">
+      <button class="mnav" id="mPrev" onclick="np(-1)">← prev</button>
+      <span class="mctr" id="mCtr"></span>
+      <button class="mnav" id="mNext" onclick="np(1)">next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════════ */
+const P=[
+{id:1,num:"01",title:"Diageo Master Key Visual",sub:"Mass-Market Portfolio Defence Campaign",agency:"Saatchi & Saatchi",year:"2024",cat:"Campaign",tags:["Brand System","Multi-Channel","Production"],
+problem:"Diageo's flagship product faced imminent market share erosion as aggressive competitors flooded the category with disruptive pricing and promotional warfare. With approximately 5% market share at stake, the brand needed a unified visual identity that could cut through the noise across multiple touchpoints — from towering OOH billboards to intimate point-of-sale materials and high-frequency digital channels. The challenge wasn't just creative excellence; it was operational complexity at scale.",
+insight:"In mass-market spirits, visual consistency breeds consumer confidence. When shoppers see the same compelling brand world — whether commuting past a billboard, browsing social media, or standing in a shop aisle — it creates an unconscious pattern of trust and recall. Fragmented creative executions were diluting brand equity. The market share battle would be won not through loudness, but through relentless visual coherence.",
+solution:"Led the end-to-end production of the Master Key Visual — a single, adaptable creative asset engineered for seamless deployment across OOH, POS, and Digital ecosystems. Every element crafted with multi-channel adaptability: scalable typography legible from 48-sheet posters to mobile screens, colour systems optimised for backlit displays and print, compositional flexibility maintaining brand presence across all format constraints.\n\nOrchestrated cross-functional collaboration between creative teams, production houses, and media planners. Built comprehensive adaptation guidelines empowering regional teams to execute locally while maintaining global brand standards.",
+metrics:"Successfully defended ~5% market share during a critical competitive assault — translating to millions in protected revenue for Diageo.",
+soWhat:"In the spirits category, maintaining share during aggressive competitor activity is often harder than gaining it. The Master Key Visual became a template for future launches, proving that operational efficiency and creative excellence aren't opposing forces. They're multipliers.",
+ms:"~5% market share defended",dels:["OOH (48-sheet & 6-sheet billboards)","Point-of-sale materials suite","Digital display adaptations","Social media asset library","Regional adaptation guidelines"],vis:"ooh"},
+
+{id:2,num:"02",title:'Renault Kwid "Style Attracts Style"',sub:"360° Campaign with Trade Activation",agency:"Saatchi & Saatchi",year:"2024",cat:"Campaign",tags:["Integrated Campaign","Trade Activation","Cultural Marketing"],
+problem:"Renault Kwid needed to break through in India's hyper-competitive entry-level car segment. The product had the goods — distinctive styling, accessible price point — but dealer engagement was tepid, and consumer awareness wasn't translating to showroom footfall. The challenge: energise a network of 100+ dealerships while creating cultural relevance for urban millennials who view cars as lifestyle statements, not just transport.",
+insight:"In India's automotive market, dealerships aren't just sales channels — they're brand ambassadors. But most campaigns miss this: dealers only champion products they believe in. Meanwhile, young buyers aren't looking at spec sheets; they're asking 'Does this car reflect who I am?' Style isn't just aesthetic — it's social proof. In automotive, that proof happens at the dealership, where metal meets emotion.",
+solution:"Orchestrated 'Style Attracts Style' — a 360° integrated campaign turning Kwid from a car into a cultural conversation. The platform celebrated individual style across fashion, design, and automotive aesthetics.\n\nThe real innovation was in activation strategy. Engaged 100+ dealerships not as passive display points, but as active style hubs — compelling visual merchandising, lifestyle-led sales training, and experiential showroom moments. Simultaneously deployed across digital video, social content, OOH in style districts, and influencer partnerships.",
+metrics:"Generated 5M+ impressions and achieved a 15% uplift in qualified dealer enquiries.",
+soWhat:"Impressions are vanity; qualified enquiries are sanity. That 15% lift represented real people walking into dealerships with intent. We didn't just create buzz; we created business. Style attracted style, but strategy attracted sales.",
+ms:"5M+ impressions · 15% dealer uplift",dels:["100+ dealership activation kits","Digital video campaign","Social content library","OOH executions in style districts","Influencer partnership briefs"],vis:"renault"},
+
+{id:3,num:"03",title:"South African Tourism Performance",sub:"Deal-Driven Digital Activation",agency:"Saatchi & Saatchi",year:"2024",cat:"Campaign",tags:["Performance Marketing","Audience Segmentation","ROAS"],
+problem:"South African Tourism needed to convert browsing into booking. The destination had awareness — stunning landscapes, rich culture, safari experiences — but consideration wasn't converting to action. With budgets under constant scrutiny, the mandate was clear: every pound spent needed to deliver trackable leads that tour operators could convert into revenue.",
+insight:"Travel decisions happen in moments of high intent, not brand nostalgia. The targeting was too broad — catching browsers but missing bookers. Data revealed the golden segment: mid-to-high income households actively researching long-haul destinations with specific travel windows. These weren't dreamers; they were planners with credit cards ready.",
+solution:"Executed a ruthlessly optimised deal-driven performance campaign — audience segmentation rebuilt from scratch. Advanced targeting combined behavioural signals, demographic filters, and temporal triggers aligned to booking windows.\n\nCreative strategy shifted from aspiration to activation. Time-sensitive deal messaging created urgency without desperation. A/B tested everything — headlines, imagery, CTA copy. Media spend dynamically allocated based on real-time performance data.",
+metrics:"Achieved 4:1 Return on Ad Spend (ROAS) and reduced Cost Per Lead (CPL) by 15%.",
+soWhat:"In destination marketing — where the purchase cycle is long and attribution is messy — a 4:1 ROAS is exceptional. The CPL reduction tells the deeper story: we didn't just find more leads, we found better ones, more efficiently. Budget scrutiny became budget confidence.",
+ms:"4:1 ROAS · 15% CPL reduction",dels:["Audience segmentation framework","Deal-led digital ads (5 variants)","A/B test results deck","Real-time media allocation model","Performance reporting dashboard"],vis:"funnel"},
+
+{id:4,num:"04",title:"McDowell's Portfolio Refresh",sub:"Communication Strategy in Declining Category",agency:"Saatchi & Saatchi",year:"2024",cat:"Strategy",tags:["Brand Strategy","Portfolio Management","Market Defence"],
+problem:"McDowell's Rum & Whiskey portfolio faced a brutal reality: the entire market segment was declining. Premium brands pulled consumers upmarket, while younger drinkers abandoned dark spirits for craft beer and cocktails. Volume falling, distribution squeezed, traditional messaging irrelevant to contemporary consumers. The challenge wasn't growth; it was survival.",
+insight:"When categories decline, the knee-jerk response is to scream louder or discount deeper — but both strategies accelerate the death spiral. McDowell's didn't need to fight the category's decline; it needed to own the moments that still mattered. In a fragmenting market, precision beats scale.",
+solution:"Refreshed the entire communication strategy and price messaging architecture for the portfolio. Deep segmentation analysis identified highest-value consumption occasions — the moments where McDowell's was still the natural choice.\n\nRepositioned messaging from generic 'premium for all' to occasion-specific relevance: Rum for celebratory gatherings and festive seasons; Whiskey for quiet achievement and earned relaxation. Developed distinct creative territories for each variant, ensuring the portfolio worked as a coherent system.",
+metrics:"Successfully stabilised sales volume within a declining market segment.",
+soWhat:"In a category losing ground, flat is the new growth. Stabilisation meant McDowell's stopped the bleeding while competitors haemorrhaged share. The brand emerged with strategic clarity to weather continued headwinds. We didn't try to reverse the tide; we built a boat that could navigate it.",
+ms:"Volume stabilised in a declining segment",dels:["Portfolio communication strategy","Occasion-based messaging framework","Price architecture document","Creative territory briefs (Rum + Whiskey)","Competitive landscape analysis"],vis:"portfolio"},
+
+{id:5,num:"05",title:"Creator Economy Scaling",sub:"Content-Led Growth Strategy",agency:"EHR EdTech",year:"2023–Present",cat:"Strategy",tags:["Creator Economy","Growth Strategy","Community Building"],
+problem:"Our flagship creator had talent and content quality but faced the classic growth plateau: 10K followers who loved the work, zero systems to scale. The creator economy rewards consistency, but algorithms reward optimisation. How do you industrialise creativity without killing authenticity?",
+insight:"Most creator-led strategies fail because they optimise for vanity metrics — follower count — rather than community quality. 100K passive followers are worth less than 10K engaged believers. The real leverage isn't reach; it's resonance. High engagement is the signal of strategic fit.",
+solution:"Conceptualised and executed a content-led growth model on three pillars: Content Architecture (systematic framework with defined content pillars and production cadence), Audience Quality Optimisation (shifted focus from follower growth to engagement depth), and Sustainable Production Systems (workflows separating creation from distribution).\n\nDeployed platform-specific optimisation strategies while maintaining brand consistency across all channels.",
+metrics:"Delivered 10x audience scaling while maintaining a consistent 5% engagement rate — 2× the industry benchmark.",
+soWhat:"Anyone can buy followers. We built a community. That 5% engagement rate represents thousands of people actively choosing to interact with content. High engagement audiences monetise better — sponsors don't pay for followers, they pay for influence. Quality over quantity compounds.",
+ms:"10× growth · 5% engagement (2× benchmark)",dels:["Content pillar framework","Platform-specific strategy docs","Content calendar system","Engagement benchmarking report","Production workflow guide"],vis:"growth"},
+
+{id:6,num:"06",title:"FMCG Startup Market Entry",sub:"Brand Positioning & GTM Strategy",agency:"EHR EdTech",year:"2023–Present",cat:"Strategy",tags:["Market Entry","Brand Positioning","GTM Strategy"],
+problem:"Early-stage FMCG startups face a paradox: move fast, but positioning mistakes are expensive to correct. Our clients had great products but zero strategic clarity — they understood product benefits but couldn't articulate brand difference, and knew their demographic but not their psychographic.",
+insight:"Most early-stage brands over-complicate positioning, trying to be everything to everyone. But in FMCG, specificity is scale. Brands that win clearly own tight spaces before expanding. Build depth before breadth — find the early adopters who evangelise, not the mass market who might merely tolerate.",
+solution:"Defined differentiated brand identities and GTM strategies through a systematic process: Strategic Landscape Mapping, Psychographic Segmentation, Differentiation Architecture, GTM Roadmap development, and Narrative creation.\n\nTranslated positioning into actionable plans — channel strategy, pricing architecture, launch sequencing, partnership identification, and success metrics. Created brand stories deployable across investor pitches, customer acquisition, and team alignment.",
+metrics:"Contributed to £30k in closed-won revenue through high-stakes client presentations and narrative-led pitches.",
+soWhat:"In consultancy, revenue is the ultimate validation that strategy works. These projects expanded the portfolio in consumer goods and established credibility in early-stage brand strategy. Strategic thinking isn't just for established brands — it's how emerging brands become established.",
+ms:"£30k closed-won revenue contribution",dels:["Brand positioning documents","Psychographic segmentation analysis","GTM roadmaps","Investor pitch narrative","Competitive differentiation maps"],vis:"gtm"},
+
+{id:7,num:"07",title:"Adobe Experience Manager Optimisation",sub:"Digital Production Transformation",agency:"Saatchi & Saatchi",year:"2024",cat:"Operations",tags:["Production Efficiency","AEM","Workflow Optimisation"],
+problem:"Agency digital production was drowning in inefficiency. Every market required localised assets. Every channel demanded different specifications. Global creative spent weeks manually adapting assets for different markets and formats. Deadlines constantly at risk. Teams burned out. Costs spiralling.",
+insight:"Modern digital production shouldn't be artisanal — it should be architectural. The best creative systems separate art from engineering: design once, deploy infinitely. Adobe Experience Manager offered the infrastructure, but the agency was treating AEM as a storage system, not a production multiplier.",
+solution:"Optimised the entire digital production lifecycle by deploying Adobe Experience Manager as a strategic production system in three phases: Component Architecture (audited global assets, reverse-engineered into modular components), Template Development (comprehensive template libraries across all formats and markets), and Workflow Integration (AEM embedded seamlessly into agency production processes).\n\nCrucially: efficiency never compromised brand integrity. 100% brand alignment was non-negotiable throughout.",
+metrics:"Reduced content deployment time by 30% while ensuring 100% brand alignment.",
+soWhat:"In agency economics, time is literally money. That 30% efficiency gain translated directly to cost savings, faster turnarounds, and happier clients. The agency could take on more work without scaling headcount. Operational excellence became a competitive differentiator.",
+ms:"30% reduction in deployment time",dels:["AEM component architecture","Template library (40+ formats)","Production workflow documentation","Brand compliance guidelines","Training materials for regional teams"],vis:"workflow"},
+
+{id:8,num:"08",title:"Social Media Performance Database",sub:"Data-Driven Content Optimisation",agency:"Dentsu Creative",year:"2023–2024",cat:"Operations",tags:["Data Analytics","Content Optimisation","Performance Tracking"],
+problem:"Dentsu Creative managed social for flagship clients — Sony SAB, Hershey's, Bajaj Allianz — but content performance was a black box. Posts went live, some performed, others flopped, and nobody quite knew why. Lots of data, scattered across platforms and spreadsheets. No intelligence. Teams flying blind.",
+insight:"Social media success isn't creative brilliance — it's creative iteration. The brands that win aren't the ones with the best single post; they're the ones with the best learning systems. Every post is a test. Every metric is a signal. Data without structure is noise. Structured data becomes strategy.",
+solution:"Built and maintained a comprehensive social media performance database transforming scattered metrics into strategic intelligence. The system tracked KPIs across platforms — engagement rates, reach, saves, shares, comments — making them comparable, trendable, and actionable.\n\nDeveloped taxonomy frameworks tagging content by multiple dimensions. Identified performance trends and translated them into weekly content optimisations.",
+metrics:"Improved average engagement by ~30% through data-informed content optimisations.",
+soWhat:"Engagement isn't vanity — it's the leading indicator of brand health on social. When you build systems that learn, every post makes your next post better. That's compounding advantage. Content performance is predictable, not magical.",
+ms:"~30% engagement improvement",dels:["Social performance database","Content taxonomy framework","Weekly optimisation reports","Platform-specific KPI dashboards","Content format performance analysis"],vis:"chart"},
+
+{id:9,num:"09",title:"Multi-Client Asset Delivery",sub:"Account Management Excellence",agency:"Dentsu Creative",year:"2023–2024",cat:"Operations",tags:["Project Management","Client Service","Operational Excellence"],
+problem:"Managing flagship accounts means managing expectations at scale. Sony SAB needed daily content. Hershey's demanded seasonal campaigns. Bajaj Allianz required regulatory-compliant financial communications. Each client: different workflows, approval chains, quality standards. How do you maintain 100% on-time delivery when every client believes they're your only priority?",
+insight:"Operational excellence isn't about working harder — it's about working systematically. The best account managers aren't firefighters; they're architects who design processes that prevent fires. Predictability requires process. You can't deliver consistency through heroics; you need systems.",
+solution:"Managed end-to-end asset delivery for flagship accounts by implementing rigorous project management frameworks: Workflow Standardisation, Proactive Timeline Management, Stakeholder Communication protocols, Quality Assurance Gates, and Contingency Planning.\n\nBuilt client-specific production workflows mapping every step from brief intake to delivery. When things went wrong — and something always does — solutions were ready before they were needed.",
+metrics:"Ensured 100% on-time delivery of digital assets across multiple flagship accounts.",
+soWhat:"In client services, 99% on-time is a failure. That one missed deadline damages trust more than ten perfect deliveries build it. 100% means the agency became a dependable partner, not just a vendor. Operational excellence creates capacity for creative thinking.",
+ms:"100% on-time delivery across all accounts",dels:["Production workflow maps","Approval chain documentation","Client communication protocols","Quality assurance checklists","Contingency planning frameworks"],vis:"timeline"},
+
+{id:10,num:"10",title:"PATH Stakeholder Alignment",sub:"Public Health Partnership Development",agency:"PATH Global Health",year:"2022",cat:"Impact",tags:["Stakeholder Management","Strategic Partnerships","Public Health"],
+problem:"PATH needed to align ambitious public health objectives with institutional capabilities, identifying opportunities to partner with National Health Programs leveraging the Tata Group's infrastructure. Institutional partnerships don't happen through goodwill alone — they require strategic alignment, compelling narratives, and data-driven cases for collaboration.",
+insight:"Institutions don't partner with problems — they partner with solutions. Public health organisations often lead with need, but corporate partners respond to impact potential. Reframe health challenges as collaboration opportunities where all parties win — that's where meaningful partnerships are born.",
+solution:"Aligned public health objectives for National Health Programs in partnership with the Tata Group through strategic narrative development and stakeholder engagement.\n\nProduced data-driven pitch decks quantifying the public health challenge, mapping Tata Group's capabilities to specific intervention opportunities, demonstrating clear ROI for all stakeholders, and outlining phased implementation roadmaps with measurable success metrics.",
+metrics:"Secured institutional buy-in for PATH's National Health Program partnerships.",
+soWhat:"In global health, partnerships aren't transactional — they're transformational. This alignment enabled PATH to leverage Tata Group's infrastructure for population-level health interventions no single organisation could achieve alone. Positioning health challenges as business opportunities unlocks private sector capital for public health goals.",
+ms:"Institutional buy-in secured",dels:["Stakeholder alignment presentation","Partnership value proposition framework","Implementation roadmap","ROI model for all stakeholders","Impact measurement plan"],vis:"network"},
+
+{id:11,num:"11",title:"Middle East Healthcare Mapping",sub:"Strategic Partnership Identification",agency:"PATH Global Health",year:"2022",cat:"Impact",tags:["Market Research","Strategic Analysis","Partnership Development"],
+problem:"PATH wanted to expand into the Middle East, but the healthcare landscape across Egypt and Jordan was fragmented and opaque — 1,950+ healthcare programmes with no systematic understanding of where partnership opportunities existed or how to prioritise limited organisational resources.",
+insight:"In healthcare expansion, quantity of partnerships matters less than quality of fit. You can't find needle-in-haystack partnerships without rigorous auditing. Strategic expansion requires ruthless prioritisation based on impact potential — not just presence.",
+solution:"Conducted a rigorous audit of 1,950+ healthcare programmes across Egypt and Jordan, developing a systematic assessment framework evaluating Programme Impact, Strategic Fit, Partnership Potential, and Scalability.\n\nBuilt a comprehensive database mapping the entire healthcare ecosystem. Identified high-impact collaboration targets and developed prioritised partnership roadmaps focusing PATH's resources on highest-leverage opportunities.",
+metrics:"Enabled PATH to target high-impact collaborations and expand operational footprint in the Middle East strategically.",
+soWhat:"Strategic landscape mapping prevented wasted resources on partnerships that would have delivered minimal impact. This methodology became a replicable framework for how PATH evaluates new market entry — proving systematic analysis drives better outcomes than reactive opportunism.",
+ms:"1,950+ programmes audited",dels:["Healthcare landscape audit (Egypt + Jordan)","Partnership prioritisation framework","Strategic fit assessment matrix","Expansion roadmap","Replicable market entry methodology"],vis:"map"},
+
+{id:12,num:"12",title:"COVID-19 Oxygen Ecosystems",sub:"Strategic Framework Publication",agency:"PATH Global Health",year:"2022",cat:"Impact",tags:["Research","Strategic Frameworks","Public Health"],
+problem:"During the COVID-19 pandemic, healthcare systems globally faced oxygen supply crises — hospitals ran out, patients died preventable deaths, and infrastructure gaps became national emergencies. The problem wasn't just scarcity; it was oxygen ecosystem failure across production, distribution, storage, and clinical delivery.",
+insight:"Pandemic response often prioritises immediate interventions over systemic solutions. But crises pass; weak systems remain. Use the pandemic as a catalyst for permanent infrastructure strengthening, not just temporary fixes — that's how health systems become truly resilient.",
+solution:"Authored and published a case study on 'Strengthening Oxygen Ecosystems for COVID-19,' providing comprehensive strategic frameworks for pandemic resilience.\n\nThe research diagnosed oxygen ecosystem failures, identified intervention points creating systemic resilience, developed implementation frameworks for low-resource settings, and provided policy recommendations for governments and international health organisations.",
+metrics:"Published research providing actionable frameworks for healthcare systems strengthening — used by policymakers globally.",
+soWhat:"Research has impact only when it changes practice. This case study influenced real-world oxygen infrastructure investments across multiple countries. By positioning oxygen ecosystems as strategic infrastructure, the research shifted conversations from reactive crisis management to proactive resilience building.",
+ms:"Published · Used by policymakers globally",dels:["Case study publication","Ecosystem failure diagnosis framework","Low-resource implementation guide","Policy recommendations deck","Scalable intervention model"],vis:"ecosystem"}
+];
+
+const BRANDS=[
+  {name:"Diageo",agency:"Saatchi & Saatchi",year:"2024",pid:1,logo:`<svg viewBox="0 0 130 34"><text y="26" font-family="Georgia,serif" font-weight="700" font-size="26" fill="currentColor" letter-spacing="1">DIAGEO</text></svg>`},
+  {name:"McDowell's",agency:"Saatchi & Saatchi",year:"2024",pid:4,logo:`<svg viewBox="0 0 128 40"><line x1="0" y1="5" x2="36" y2="5" stroke="currentColor" stroke-width="1.5"/><line x1="0" y1="9" x2="30" y2="9" stroke="currentColor" stroke-width=".8"/><text y="32" font-family="Georgia,serif" font-style="italic" font-size="18" fill="currentColor">McDowell's</text><line x1="0" y1="37" x2="100" y2="37" stroke="currentColor" stroke-width="1.5"/></svg>`},
+  {name:"Renault",agency:"Saatchi & Saatchi",year:"2024",pid:2,logo:`<svg viewBox="0 0 46 56"><polygon points="23,3 43,17 43,39 23,53 3,39 3,17" fill="none" stroke="currentColor" stroke-width="3.5"/><polygon points="23,14 35,23 35,33 23,42 11,33 11,23" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`},
+  {name:"South Africa Tourism",agency:"Saatchi & Saatchi",year:"2024",pid:3,logo:`<svg viewBox="0 0 155 40"><text y="16" font-family="Georgia,serif" font-size="9.5" fill="currentColor" letter-spacing="3">SOUTH AFRICA</text><g transform="translate(1,22)"><polygon points="0,7 10,0 10,4 20,4 20,10 10,10 10,14" fill="currentColor"/><polygon points="13,7 23,0 23,4 33,4 33,10 23,10 23,14" fill="currentColor" opacity=".55"/><polygon points="26,7 36,0 36,4 46,4 46,10 36,10 36,14" fill="currentColor" opacity=".28"/></g></svg>`},
+  {name:"Hershey's",agency:"Dentsu Creative",year:"2023–24",pid:8,logo:`<svg viewBox="0 0 140 34"><text y="26" font-family="'Arial Black',sans-serif" font-weight="900" font-size="22" fill="currentColor" letter-spacing="1">HERSHEY'S</text></svg>`},
+  {name:"Sony Pictures",agency:"Dentsu Creative",year:"2023–24",pid:9,logo:`<svg viewBox="0 0 128 52">${Array.from({length:11},(_,i)=>`<line x1="${4+i*11}" y1="6" x2="${4+i*11}" y2="32" stroke="currentColor" stroke-width="${i===5?2.5:1}" opacity="${i===5?1:.5}"/>`).join('')}<text y="48" font-family="Arial,sans-serif" font-weight="700" font-size="10.5" fill="currentColor" letter-spacing="3">SONY PICTURES</text></svg>`},
+  {name:"DC",agency:"Dentsu Creative",year:"2023–24",pid:9,logo:`<svg viewBox="0 0 72 50"><path d="M5,5 A21,21 0 1,0 5,45" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M38,5 A21,21 0 1,0 38,45" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`},
+  {name:"Bajaj Allianz",agency:"Dentsu Creative",year:"2023–24",pid:8,logo:`<svg viewBox="0 0 158 34"><text y="24" font-family="'Arial Black',sans-serif" font-weight="900" font-size="18" fill="currentColor" letter-spacing="2">BAJAJ</text><text x="84" y="24" font-family="Georgia,serif" font-size="16" fill="currentColor" letter-spacing="1">Allianz</text><circle cx="146" cy="17" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="146" y1="8" x2="146" y2="26" stroke="currentColor" stroke-width="1.4"/><line x1="137" y1="17" x2="155" y2="17" stroke="currentColor" stroke-width="1.4"/></svg>`},
+  {name:"PATH Global Health",agency:"PATH",year:"2022",pid:10,logo:`<svg viewBox="0 0 96 34"><text y="26" font-family="Arial,sans-serif" font-weight="700" font-size="28" fill="currentColor" letter-spacing="4">PATH</text></svg>`},
+  {name:"Tata Group",agency:"PATH",year:"2022",pid:10,logo:`<svg viewBox="0 0 96 34"><text y="26" font-family="Georgia,serif" font-weight="700" font-size="24" fill="currentColor" letter-spacing="4">TATA</text></svg>`},
+  {name:"FMCG Startups",agency:"EHR EdTech",year:"2023–Present",pid:6,logo:`<svg viewBox="0 0 128 34"><text y="20" font-family="Georgia,serif" font-style="italic" font-size="13" fill="currentColor" letter-spacing=".5">Consumer Brands</text><line x1="0" y1="26" x2="128" y2="26" stroke="currentColor" stroke-width=".8"/></svg>`},
+  {name:"Saatchi & Saatchi",agency:"Agency",year:"2024",pid:1,logo:`<svg viewBox="0 0 172 34"><text y="24" font-family="Georgia,serif" font-size="13" fill="currentColor" letter-spacing=".5">Saatchi &amp; Saatchi</text></svg>`}
+];
+
+/* preview SVGs per project */
+const PREV={
+  ooh:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><rect x="10" y="15" width="90" height="110" fill="none" stroke="white" stroke-width="1.5" opacity=".5"/><rect x="20" y="25" width="70" height="70" fill="rgba(255,255,255,.08)"/><text x="55" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="white" opacity=".4">OOH</text><rect x="115" y="15" width="40" height="50" fill="none" stroke="white" stroke-width="1" opacity=".4"/><rect x="115" y="75" width="40" height="50" fill="none" stroke="white" stroke-width="1" opacity=".3"/><rect x="165" y="15" width="45" height="110" fill="none" stroke="white" stroke-width="1" opacity=".35"/></svg>`,
+  renault:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><text x="14" y="55" font-family="Georgia,serif" font-style="italic" font-size="22" fill="white" opacity=".85">Style</text><text x="14" y="82" font-family="Georgia,serif" font-style="italic" font-size="22" fill="white" opacity=".85">Attracts</text><text x="14" y="109" font-family="Georgia,serif" font-style="italic" font-size="22" fill="white" opacity=".45">Style</text><polygon points="178,38 206,58 206,92 178,112 150,92 150,58" fill="none" stroke="white" stroke-width="2.5" opacity=".55"/><polygon points="178,55 196,67 196,83 178,95 160,83 160,67" fill="none" stroke="white" stroke-width="1.5" opacity=".3"/></svg>`,
+  funnel:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><rect x="12" y="12" width="196" height="18" fill="rgba(255,255,255,.1)" rx="2"/><text x="110" y="25" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="7" fill="white" opacity=".4">Awareness</text><rect x="32" y="38" width="156" height="18" fill="rgba(255,255,255,.2)" rx="2"/><text x="110" y="51" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="7" fill="white" opacity=".5">Consideration</text><rect x="56" y="64" width="108" height="18" fill="rgba(255,255,255,.4)" rx="2"/><text x="110" y="77" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="7" fill="white" opacity=".7">Intent</text><rect x="78" y="90" width="64" height="16" fill="white" rx="2"/><text x="110" y="102" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6.5" fill="black" font-weight="500">Converted</text><text x="160" y="120" font-family="'Work Sans',sans-serif" font-size="7.5" fill="white" opacity=".5">4:1 ROAS</text></svg>`,
+  portfolio:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><circle cx="110" cy="70" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/><text x="110" y="30" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6.5" fill="white" opacity=".35">OCCASIONS</text><text x="40" y="72" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="white" opacity=".6">Celebration</text><text x="180" y="72" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="white" opacity=".6">Achievement</text><text x="110" y="105" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="white" opacity=".6">McDowell's</text><line x1="65" y1="70" x2="155" y2="70" stroke="rgba(255,255,255,.15)"/></svg>`,
+  growth:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><polyline points="12,128 50,110 88,90 126,66 164,40 202,18" fill="none" stroke="white" stroke-width="2.5" opacity=".85"/><polyline points="12,128 50,122 88,116 126,110 164,104 202,98" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-dasharray="4 3"/><text x="12" y="143" font-family="'Work Sans',sans-serif" font-size="6" fill="white" opacity=".3">start</text><text x="188" y="143" font-family="'Work Sans',sans-serif" font-size="6" fill="white" opacity=".3">10×</text><text x="138" y="36" font-family="'Work Sans',sans-serif" font-size="7" fill="white" opacity=".6">5% eng.</text><text x="130" y="105" font-family="'Work Sans',sans-serif" font-size="6" fill="rgba(255,255,255,.25)">avg</text></svg>`,
+  gtm:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><rect x="10" y="14" width="52" height="24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1" rx="2"/><text x="36" y="29" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="white" opacity=".5">Position</text><rect x="84" y="14" width="52" height="24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1" rx="2"/><text x="110" y="29" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="white" opacity=".5">Segment</text><rect x="158" y="14" width="52" height="24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1" rx="2"/><text x="184" y="29" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="white" opacity=".5">GTM</text><line x1="62" y1="26" x2="84" y2="26" stroke="rgba(255,255,255,.3)"/><line x1="136" y1="26" x2="158" y2="26" stroke="rgba(255,255,255,.3)"/><rect x="84" y="80" width="52" height="20" fill="white" rx="2"/><text x="110" y="93" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="black" font-weight="500">£30k Revenue</text><line x1="110" y1="38" x2="110" y2="80" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 2"/></svg>`,
+  workflow:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><text x="12" y="22" font-family="'Work Sans',sans-serif" font-size="6.5" fill="rgba(255,255,255,.3)">before</text>${Array.from({length:5},(_,i)=>`<rect x="${12+i*38}" y="28" width="26" height="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" rx="1"/>`).join('')}<text x="12" y="68" font-family="'Work Sans',sans-serif" font-size="6.5" fill="rgba(255,255,255,.7)">after (AEM)</text><rect x="12" y="74" width="60" height="16" fill="none" stroke="white" stroke-width="1.5" rx="2"/><line x1="72" y1="82" x2="88" y2="82" stroke="white" stroke-width="1.5"/><rect x="88" y="74" width="50" height="16" fill="white" rx="2"/><text x="113" y="86" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="black" font-weight="500">−30% time</text><line x1="138" y1="82" x2="154" y2="82" stroke="white" stroke-width="1.5"/><rect x="154" y="74" width="52" height="16" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1" rx="2"/><text x="110" y="120" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="7.5" fill="rgba(255,255,255,.5)">30% faster deployment</text></svg>`,
+  chart:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><text x="12" y="18" font-family="'Work Sans',sans-serif" font-size="6.5" fill="rgba(255,255,255,.3)">engagement over time</text>${Array.from({length:8},(_,i)=>{const h=16+i*7+(i>4?10:0);return`<rect x="${14+i*23}" y="${120-h}" width="16" height="${h}" fill="${i>=6?'white':'rgba(255,255,255,.22)'}" rx="1"/>`;}).join('')}<text x="160" y="55" font-family="'Work Sans',sans-serif" font-size="8" fill="white" opacity=".7">+30%</text><line x1="12" y1="120" x2="208" y2="120" stroke="rgba(255,255,255,.15)"/></svg>`,
+  timeline:`<svg viewBox="0 0 220 150" style="width:100%;height:100%">${[{l:'Sony SAB',w:180,o:.85},{l:"Hershey's",w:130,o:.6},{l:'Bajaj Allianz',w:95,o:.4}].map((c,i)=>`<text x="12" y="${20+i*36}" font-family="'Work Sans',sans-serif" font-size="6" fill="rgba(255,255,255,.3)">${c.l}</text><rect x="12" y="${25+i*36}" width="${c.w}" height="14" fill="rgba(255,255,255,${c.o})" rx="1"/>`).join('')}<text x="110" y="138" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="7" fill="rgba(255,255,255,.45)">100% on-time</text></svg>`,
+  network:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><circle cx="110" cy="75" r="13" fill="white"/><text x="110" y="79" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="black" font-weight="500">PATH</text><circle cx="32" cy="28" r="10" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><text x="32" y="32" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="rgba(255,255,255,.7)">Tata</text><circle cx="188" cy="28" r="10" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><text x="188" y="32" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="rgba(255,255,255,.7)">Govt</text><circle cx="32" cy="122" r="10" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/><text x="32" y="126" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="rgba(255,255,255,.45)">NGOs</text><circle cx="188" cy="122" r="10" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/><text x="188" y="126" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="rgba(255,255,255,.45)">Health</text><line x1="97" y1="64" x2="42" y2="37" stroke="rgba(255,255,255,.3)" stroke-width=".8"/><line x1="123" y1="64" x2="178" y2="37" stroke="rgba(255,255,255,.3)" stroke-width=".8"/><line x1="97" y1="86" x2="42" y2="113" stroke="rgba(255,255,255,.3)" stroke-width=".8"/><line x1="123" y1="86" x2="178" y2="113" stroke="rgba(255,255,255,.3)" stroke-width=".8"/></svg>`,
+  map:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><text x="110" y="18" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="7" fill="rgba(255,255,255,.35)">1,950+ programmes audited</text><line x1="110" y1="24" x2="110" y2="140" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 3"/>${Array.from({length:32},(_,i)=>`<circle cx="${12+Math.sin(i*2.3)*42+(i%2?52:110)}" cy="${28+Math.cos(i*1.7)*30+20}" r="${1+Math.abs(Math.sin(i*1.3))*2.2}" fill="white" opacity="${.18+Math.abs(Math.sin(i))*.65}"/>`).join('')}<text x="55" y="142" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="rgba(255,255,255,.38)">Egypt</text><text x="165" y="142" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="rgba(255,255,255,.38)">Jordan</text></svg>`,
+  ecosystem:`<svg viewBox="0 0 220 150" style="width:100%;height:100%"><text x="110" y="18" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="7" fill="rgba(255,255,255,.35)">oxygen ecosystem</text><rect x="80" y="24" width="60" height="20" fill="white" rx="2"/><text x="110" y="38" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="6" fill="black" font-weight="500">Production</text><rect x="10" y="70" width="46" height="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" rx="2"/><text x="33" y="82" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="rgba(255,255,255,.65)">Distribution</text><rect x="87" y="70" width="46" height="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" rx="2"/><text x="110" y="82" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="rgba(255,255,255,.65)">Storage</text><rect x="164" y="70" width="46" height="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" rx="2"/><text x="187" y="82" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="5.5" fill="rgba(255,255,255,.65)">Clinical</text><line x1="110" y1="44" x2="33" y2="70" stroke="rgba(255,255,255,.25)"/><line x1="110" y1="44" x2="110" y2="70" stroke="rgba(255,255,255,.25)"/><line x1="110" y1="44" x2="187" y2="70" stroke="rgba(255,255,255,.25)"/></svg>`
+};
+
+/* ══════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════ */
+let AF='all', APID=null, ATAB='problem';
+
+/* ══════════════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════════════ */
+const curEl=document.getElementById('cur');
+const dotEl=document.getElementById('cur-dot');
+let mx=0,my=0,dx=0,dy=0;
+
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  dotEl.style.left=mx+'px';dotEl.style.top=my+'px';
+});
+
+// smooth cursor follow
+(function loop(){
+  dx+=(mx-dx)*.14;
+  dy+=(my-dy)*.14;
+  curEl.style.left=dx+'px';
+  curEl.style.top=dy+'px';
+  requestAnimationFrame(loop);
+})();
+
+function showCursor(){document.body.classList.add('cursor-active')}
+function hideCursor(){document.body.classList.remove('cursor-active')}
+
+/* dark section detection */
+function updateDark(){
+  const sections=document.querySelectorAll('#hero,.mq,#about,#contact,footer');
+  let onDark=false;
+  sections.forEach(s=>{
+    const r=s.getBoundingClientRect();
+    if(r.top<=window.innerHeight/2&&r.bottom>=window.innerHeight/2)onDark=true;
+  });
+  document.body.classList.toggle('on-dark',onDark);
+}
+window.addEventListener('scroll',updateDark,{passive:true});
+updateDark();
+
+/* ══════════════════════════════════════════════════
+   HOVER PREVIEW (follows mouse over project rows)
+══════════════════════════════════════════════════ */
+const prevEl=document.getElementById('preview');
+const prevIn=document.getElementById('preview-inner');
+let prevActive=false;
+
+document.addEventListener('mousemove',e=>{
+  if(prevActive){
+    prevEl.style.left=e.clientX+'px';
+    prevEl.style.top=(e.clientY-20)+'px';
+  }
+});
+
+function showPrev(vis){
+  prevIn.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:#0c0c0c">${PREV[vis]?PREV[vis].replace(/<svg[^>]*>/,'').replace('</svg>',''):''}</svg>`;
+  prevActive=true;
+  prevEl.classList.add('show');
+}
+function hidePrev(){prevActive=false;prevEl.classList.remove('show')}
+
+/* ══════════════════════════════════════════════════
+   RENDER PROJECTS
+══════════════════════════════════════════════════ */
+function rRows(){
+  const fp=AF==='all'?P:P.filter(p=>p.cat===AF);
+  document.getElementById('PL').innerHTML=fp.map((p,i)=>`
+    <div class="prow" data-id="${p.id}" data-vis="${p.vis}" style="transition-delay:${i*.028}s"
+      onclick="openM(${p.id})"
+      onmouseenter="rowEnter(this)"
+      onmouseleave="rowLeave()">
+      <span class="rn">${p.num}</span>
+      <div class="rmain">
+        <div class="rt">${p.title}</div>
+        <div class="rsub">${p.sub}</div>
+        <div class="tagw">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="rma">${p.agency}<br><span style="opacity:.5">${p.year}</span></div>
+      <span class="rarr">→</span>
+    </div>`).join('');
+  observeNew();
+  setTimeout(()=>document.querySelectorAll('.prow').forEach(el=>el.classList.add('in')),80);
+}
+
+function rowEnter(el){
+  showCursor();
+  const vis=el.dataset.vis;
+  showPrev(vis);
+}
+function rowLeave(){
+  hideCursor();
+  hidePrev();
+}
+
+/* ══════════════════════════════════════════════════
+   FILTER
+══════════════════════════════════════════════════ */
+document.querySelectorAll('.pill').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');AF=b.dataset.f;rRows();
+  });
+  b.addEventListener('mouseenter',showCursor);
+  b.addEventListener('mouseleave',hideCursor);
+});
+
+/* ══════════════════════════════════════════════════
+   BRANDS
+══════════════════════════════════════════════════ */
+function rBrands(){
+  document.getElementById('BG').innerHTML=BRANDS.map(b=>`
+    <div class="bc" onclick="openM(${b.pid})"
+      onmouseenter="showCursor()"
+      onmouseleave="hideCursor()">
+      <div class="bcl">${b.logo}</div>
+      <div><div class="bca">${b.agency}</div><div class="bcy">${b.year}</div></div>
+      <span class="bc-arr">→</span>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════════════ */
+function openM(id){
+  APID=id;ATAB='problem';
+  hidePrev();hideCursor();
+  renderModal();
+  document.getElementById('MOV').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function cm(){
+  document.getElementById('MOV').classList.remove('on');
+  document.body.style.overflow='';
+}
+function ovlClick(e){if(e.target===document.getElementById('MOV'))cm();}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')cm();
+  if(e.key==='ArrowRight'&&APID)np(1);
+  if(e.key==='ArrowLeft'&&APID)np(-1);
+});
+
+function renderModal(){
+  const p=P.find(x=>x.id===APID);if(!p)return;
+  document.getElementById('mCat').textContent=p.cat;
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mSub').textContent=p.sub;
+  document.getElementById('mMeta').textContent=`${p.agency} · ${p.year}`;
+  const i=P.indexOf(p);
+  document.getElementById('mCtr').textContent=`${p.num} / 12`;
+  document.getElementById('mPrev').disabled=i===0;
+  document.getElementById('mNext').disabled=i===P.length-1;
+  document.querySelectorAll('.mtab').forEach(t=>{
+    t.classList.toggle('on',t.dataset.t===ATAB);
+    t.onclick=()=>{ATAB=t.dataset.t;renderMBody();document.querySelectorAll('.mtab').forEach(x=>x.classList.remove('on'));t.classList.add('on');};
+  });
+  renderMBody();
+  document.getElementById('mBody').scrollTop=0;
+}
+
+function visFull(v){
+  const svg=PREV[v];
+  if(!svg)return'';
+  // extract content from svg tag
+  const inner=svg.replace(/<svg[^>]*>/,'').replace('</svg>','');
+  return`<div class="mm-vis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" style="width:100%;background:#0c0c0c">${inner}</svg></div>`;
+}
+
+function renderMBody(){
+  const p=P.find(x=>x.id===APID);
+  const sec={
+    problem:`<span class="mslab">the problem</span><p class="mtxt">${p.problem}</p>`,
+    insight:`<span class="mslab">the insight</span><p class="mtxt">${p.insight}</p>`,
+    solution:`<span class="mslab">the solution</span>${p.solution.split('\n\n').map(t=>`<p class="mtxt">${t}</p>`).join('')}`,
+    metrics:`<span class="mslab">the metrics</span><div class="mmet">${p.metrics}</div><div class="msow"><span class="msow-l">so what?</span><p class="mtxt">${p.soWhat}</p></div>`,
+    media:`<span class="mslab">media &amp; deliverables</span><div class="mm-stat"><span class="mm-n">${p.ms}</span></div>${visFull(p.vis)}<span class="mm-dl" style="display:block;margin-top:1.2rem;font-family:var(--WS);font-size:.57rem;text-transform:uppercase;letter-spacing:.18em;opacity:.28">key deliverables</span><ul class="mm-dls">${p.dels.map(d=>`<li>${d}</li>`).join('')}</ul>`
+  };
+  document.getElementById('mBody').innerHTML=`<div>${sec[ATAB]}</div>`;
+}
+
+function np(d){
+  const i=P.findIndex(x=>x.id===APID);
+  const ni=i+d;
+  if(ni<0||ni>=P.length)return;
+  APID=P[ni].id;ATAB='problem';renderModal();
+}
+
+/* ══════════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════════ */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.08});
+function observeNew(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* nav link cursor */
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('mouseenter',showCursor);
+  a.addEventListener('mouseleave',hideCursor);
+});
+document.querySelectorAll('.cl,.bc').forEach(el=>{
+  el.addEventListener('mouseenter',showCursor);
+  el.addEventListener('mouseleave',hideCursor);
+});
+
+/* ══════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════ */
+rRows();
+rBrands();
+</script>
+</body>
+</html>
